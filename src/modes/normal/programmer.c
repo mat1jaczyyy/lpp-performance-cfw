@@ -3,6 +3,8 @@
 u8 programmer_screen[100][4] = {};
 
 void programmer_led(u8 ch, u8 p, u8 v, u8 s) {
+    if (p > 99) return;
+
     switch (ch) {
         case 0x0:
             novation_led(p, v);
@@ -26,6 +28,8 @@ void programmer_led(u8 ch, u8 p, u8 v, u8 s) {
 }
 
 void programmer_led_rgb(u8 ch, u8 p, u8 r, u8 g, u8 b, u8 s) {
+    if (p > 99) return;
+
     switch (ch) {
         case 0x0:
             rgb_led(p, r, g, b);

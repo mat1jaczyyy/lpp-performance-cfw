@@ -20,6 +20,8 @@ void direct_led(u8 p, u8 r, u8 g, u8 b) {
 }
 
 void rgb_led(u8 p, u8 r, u8 g, u8 b) {
+    if (p > 99) return;
+
     direct_led(p, r, g, b);
 
     led_screen[p][0] = r;
@@ -45,6 +47,8 @@ void novation_led(u8 p, u8 v) {
 }
 
 void flash_led(u8 p, u8 v) {
+    if (p > 99) return;
+
     u8 palette_using = (mode == mode_performance)? settings.palette_selected : palette_novation;
 
     for (int i = 0; i < 3; i++) {
@@ -54,6 +58,8 @@ void flash_led(u8 p, u8 v) {
 }
 
 void flash_rgb_led(u8 p, u8 r, u8 g, u8 b) {
+    if (p > 99) return;
+
     flash_screen[p][0] = r;
     flash_screen[p][1] = g;
     flash_screen[p][2] = b;
@@ -64,6 +70,8 @@ void flash_rgb_led(u8 p, u8 r, u8 g, u8 b) {
 }
 
 void pulse_led(u8 p, u8 v) {
+    if (p > 99) return;
+
     if (!v) {
         rgb_led(p, 0, 0, 0);
     } else {
@@ -79,6 +87,8 @@ void pulse_led(u8 p, u8 v) {
 }
 
 void pulse_rgb_led(u8 p, u8 r, u8 g, u8 b) {
+    if (p > 99) return;
+
     if (!r && !g && !b) {
         rgb_led(p, 0, 0, 0);
     } else {
