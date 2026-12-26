@@ -28,6 +28,8 @@ void performance_led(u8 ch, u8 p, u8 v, u8 s) {
 }
 
 void performance_led_rgb(u8 ch, u8 p, u8 r, u8 g, u8 b, u8 s) {
+    if (p > 99) return;
+
     switch (ch) {
         case 0xB:
             flash_rgb_led(p, r, g, b);

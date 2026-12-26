@@ -302,14 +302,14 @@ void handle_sysex(u8 port, u8* d, u16 l) {
             // Light a column of LEDs using SysEx
             } else if (d[0] == 0x0C)
                 for (u8 i = 2; i <= (s16)l - 2 && i <= 11; i++)
-                    regular_led((i - 8) * 10 + d[1], d[i]);
+                    regular_led((i - 2) * 10 + d[1], d[i]);
 
             // Light a row of LEDs using SysEx
             else if (d[0] == 0x0D) {
                 u8 x = d[1] * 10;
 
                 for (u8 i = 2; i <= (s16)l - 2 && i <= 11; i++)
-                    regular_led(x + i - 8, d[i]);
+                    regular_led(x + i - 2, d[i]);
 
             // Light all LEDs using SysEx
             } else if (d[0] == 0x0E)
